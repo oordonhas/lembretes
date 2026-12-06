@@ -99,6 +99,12 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .gpct{font-size:15px;font-weight:600;min-width:38px;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0;}
 .gchev{color:var(--sub);opacity:.5;font-size:18px;flex-shrink:0;}
 .edit-btn:active{background:rgba(255,255,255,.15);}
+.g-edit{background:none;border:none;color:var(--sub);font-size:15px;cursor:pointer;padding:6px 4px 6px 8px;flex-shrink:0;opacity:.55;}
+.g-edit:active{opacity:1;}
+.goal-add{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-radius:10px;margin-bottom:6px;cursor:pointer;color:var(--sub);font-size:15px;transition:background .1s;}
+.goal-add:active{background:var(--card2);}
+.goal-add .plus{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:300;flex-shrink:0;}
+#project-pillars .goal-add{background:none;padding:12px 2px 2px;margin:0;border-top:0.5px solid var(--sep);border-radius:0;}
 
 /* ── SHEET ── */
 .sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;}
@@ -108,6 +114,14 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .sheet-handle{width:36px;height:4px;background:rgba(255,255,255,.18);border-radius:2px;margin:0 auto 18px;}
 .sheet-title{font-size:20px;font-weight:600;margin-bottom:2px;}
 .sheet-sub{font-size:13px;color:var(--sub);margin-bottom:16px;font-variant-numeric:tabular-nums;}
+.sheet-name{width:100%;background:none;border:none;border-bottom:1.5px solid var(--sep);color:var(--text);font-family:inherit;font-size:20px;font-weight:600;padding:2px 0 8px;margin-bottom:14px;outline:none;}
+.sheet-name:focus{border-bottom-color:var(--accent);}
+.sheet-target{background:var(--card2);border-radius:12px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.sheet-target-ctrls{display:flex;align-items:center;gap:8px;}
+.sheet-target-input{width:70px;background:#3a3a3c;border:none;border-radius:8px;color:var(--text);font-family:inherit;font-size:18px;font-weight:600;text-align:center;padding:7px 4px;outline:none;font-variant-numeric:tabular-nums;}
+.sh-unit{background:#3a3a3c;border:none;border-radius:8px;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;padding:8px 12px;cursor:pointer;}
+.sheet-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;}
+.sheet-del{font-size:13px;color:var(--red);cursor:pointer;padding:4px;}
 .sheet-current{background:var(--card2);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
 .sheet-cur-label{font-size:13px;color:var(--sub);}
 .sheet-cur-val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;}
@@ -116,12 +130,13 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .sheet-adj:active{background:rgba(255,255,255,.15);}
 .sheet-input{flex:1;background:var(--card2);border:none;border-radius:12px;color:var(--text);font-family:inherit;font-size:28px;font-weight:600;text-align:center;padding:14px;outline:none;font-variant-numeric:tabular-nums;height:56px;}
 .sheet-input:focus{background:#3a3a3c;}
+.sheet-input::placeholder{font-size:15px;font-weight:400;color:var(--sub);}
 .sheet-actions{display:flex;gap:10px;}
 .sheet-cancel{flex:1;padding:15px;background:var(--card2);border:none;border-radius:14px;color:var(--sub);font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;}
 .sheet-confirm{flex:2;padding:15px;background:var(--text);border:none;border-radius:14px;color:#111;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .1s;}
 .sheet-confirm:active{opacity:.8;}
 .sheet-cancel:active{background:rgba(255,255,255,.12);}
-.sheet-reset{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--red);cursor:pointer;padding:4px;}
+.sheet-reset{font-size:13px;color:var(--sub);cursor:pointer;padding:4px;}
 
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.28)}70%{transform:scale(.9)}100%{transform:scale(1)}}
 .circle.pop{animation:pop .28s ease forwards;}
@@ -190,7 +205,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     Listas
   </button>
   <button class="tab-btn" id="tab-cal" onclick="switchTab('cal')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
     Metas
   </button>
 </div>
@@ -248,56 +263,59 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <div class="sheet-overlay" id="overlay" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet">
   <div class="sheet-handle"></div>
-  <div class="sheet-title" id="sh-title"></div>
-  <div class="sheet-sub" id="sh-sub"></div>
-  <div class="sheet-current">
+  <input class="sheet-name" id="sh-name" type="text" placeholder="Nome da meta">
+  <div class="sheet-target" id="sh-target-box">
+    <span class="sheet-cur-label">Objetivo</span>
+    <span class="sheet-target-ctrls">
+      <input class="sheet-target-input" id="sh-target" type="number" min="0" inputmode="numeric" placeholder="0">
+      <button class="sh-unit" id="sh-unit" type="button"></button>
+    </span>
+  </div>
+  <div class="sheet-current" id="sh-cur-box">
     <span class="sheet-cur-label">Total atual</span>
     <span class="sheet-cur-val" id="sh-cur"></span>
   </div>
-  <div class="sheet-row">
+  <div class="sheet-row" id="sh-add-row">
     <button class="sheet-adj" onclick="shAdj(-1)">−</button>
-    <input class="sheet-input" type="number" id="sh-input" min="0" inputmode="numeric" placeholder="0">
+    <input class="sheet-input" type="number" id="sh-input" min="0" inputmode="numeric" placeholder="quanto fez?">
     <button class="sheet-adj" onclick="shAdj(1)">+</button>
   </div>
   <div class="sheet-actions">
-    <button class="sheet-cancel" onclick="closeSheet()">Cancelar</button>
+    <button class="sheet-cancel" onclick="closeSheet()">Fechar</button>
     <button class="sheet-confirm" id="sh-confirm">Adicionar</button>
   </div>
-  <span class="sheet-reset" id="sh-reset">Zerar</span>
+  <div class="sheet-foot">
+    <span class="sheet-del" id="sh-del">Apagar meta</span>
+    <span class="sheet-reset" id="sh-reset">Zerar</span>
+  </div>
 </div>
 
 <script>
-const WEEKLY=[
-  {id:'roteiros', name:'Roteiros',   target:4, unit:'x', step:1, fn:v=>`${v}x`},
-  {id:'gravacao', name:'Gravação',   target:4, unit:'x', step:1, fn:v=>`${v}x`},
-  {id:'tennis',   name:'TKK Tennis', target:4, unit:'x', step:1, fn:v=>`${v}x`},
-];
-const targetLabel={roteiros:'4x',gravacao:'4x',tennis:'4x'};
-// ── PROJETO: Treino 2027 (01/12/2026 → 31/01/2027) ──
-const PROJECT={
-  name:'Treino 2027',
-  start:'2026-12-01',
-  end:'2027-01-31',
-  pillars:[
-    {id:'enem',   name:'ENEM',    target:372, unit:'h', step:1, perDay:6, fn:v=>`${v}h`},
-    {id:'ingles', name:'INGLÊS',  target:124, unit:'h', step:1, perDay:2, fn:v=>`${v}h`},
-    {id:'videos', name:'VÍDEOS',  target:20,  unit:'',  step:1, perDay:0, fn:v=>`${v}`},
-  ],
-};
-const projTargetLabel={enem:'372h',ingles:'124h',videos:'20'};
-const MONTHLY=[
-  {id:'luz',      name:'Conta de Luz'},
-  {id:'internet', name:'Conta de Internet'},
-  {id:'aluguel',  name:'Aluguel do Mês'},
-  {id:'nofap',    name:'Nofap'},
-];
-
-// Retorna os itens ativos para o mês (0=Jan ... 11=Dez)
-function getMonthlyItems(month){
-  if(month<=4) return MONTHLY.filter(x=>x.id==='aluguel');
-  if(month===5) return MONTHLY.filter(x=>['nofap','internet','aluguel'].includes(x.id));
-  return MONTHLY.filter(x=>['internet','aluguel'].includes(x.id));
+// ── METAS (editáveis pelo app, salvas só no dispositivo) ──
+function pad2(n){return String(n).padStart(2,'0');}
+function isoDate(d){return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;}
+// Exemplos genéricos (ficam no código público — nada pessoal)
+function defProject(){
+  const t=new Date();
+  const s=new Date(t.getFullYear(),t.getMonth(),1);
+  const e=new Date(t.getFullYear(),t.getMonth()+2,0);
+  return {name:'2027',start:isoDate(s),end:isoDate(e),pillars:[
+    {id:'pex1',name:'Meta de horas',target:100,unit:'h'},
+    {id:'pex2',name:'Outra meta de horas',target:60,unit:'h'},
+    {id:'pex3',name:'Meta de quantidade',target:20,unit:''},
+  ]};
 }
+function getProjCfg(){const c=ld('tk4_project_cfg');return c&&c.pillars?c:defProject();}
+function saveProjCfg(c){sv('tk4_project_cfg',c);}
+function getWeeklyCfg(){return ld('tk4_weekly_cfg')||[{id:'wex1',name:'Meta semanal 1',target:4},{id:'wex2',name:'Meta semanal 2',target:4},{id:'wex3',name:'Meta semanal 3',target:4}];}
+function saveWeeklyCfg(a){sv('tk4_weekly_cfg',a);}
+function getMonthlyCfg(){return ld('tk4_monthly_cfg')||[{id:'mex1',name:'Meta do mês 1'},{id:'mex2',name:'Meta do mês 2'}];}
+function saveMonthlyCfg(a){sv('tk4_monthly_cfg',a);}
+// Constrói objetos de execução (com fn/step) a partir da config
+function pillarObj(p){return {id:p.id,name:p.name,target:+p.target||0,unit:p.unit||'',step:1,fn:v=>p.unit==='h'?`${v}h`:`${v}`};}
+function weeklyObj(w){return {id:w.id,name:w.name,target:+w.target||0,unit:'x',step:1,fn:v=>`${v}x`};}
+function pillarLabel(p){return p.unit==='h'?`${p.target}h`:`${p.target}`;}
+function getMonthlyItems(month){return getMonthlyCfg();}
 const MNS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
 function fk(d){return d.toISOString().split('T')[0];}
@@ -320,8 +338,9 @@ function savePD(d){sv('tk4_project',d);}
 function pval(id){const d=getPD();return d[id]||0;}
 // Dias do sprint: total, decorridos, restantes
 function projDays(){
-  const s=new Date(PROJECT.start+'T00:00:00');
-  const e=new Date(PROJECT.end+'T00:00:00');
+  const c=getProjCfg();
+  const s=new Date(c.start+'T00:00:00');
+  const e=new Date(c.end+'T00:00:00');
   const DAY=86400000;
   const total=Math.round((e-s)/DAY)+1;
   let elapsed=Math.floor((today-s)/DAY)+1;
@@ -643,64 +662,68 @@ function getData(){return getWD(selMon());}
 function goalData(){return getWD(goalWeekMon);}
 
 // ── SHEET ──────────────────────────────────────────
-function openSheet(g){
-  sheetGoal=g;
-  const data=goalData();
-  const cur=gval(data,g.id);
-  document.getElementById('sh-title').textContent=g.name;
-  document.getElementById('sh-sub').textContent=`Meta: ${targetLabel[g.id]}`;
-  document.getElementById('sh-cur').textContent=g.fn(cur);
-  document.getElementById('sh-input').value='';
-  document.getElementById('sh-reset').onclick=()=>{
-    const d=goalData();if(!d.goals)d.goals={};
-    d.goals[g.id]=0;saveWD(goalWeekMon,d);
-    document.getElementById('sh-cur').textContent=g.fn(0);
-    closeSheet();render();
-  };
-  document.getElementById('sh-confirm').onclick=()=>{
-    const raw=parseFloat(document.getElementById('sh-input').value);
-    if(isNaN(raw)||raw===0){closeSheet();return;}
-    const d=goalData();if(!d.goals)d.goals={};
-    d.goals[g.id]=Math.max(0,(d.goals[g.id]||0)+raw);
-    saveWD(goalWeekMon,d);closeSheet();render();
-  };
+function setSheetMode(progress){
+  const show=(id,on)=>{document.getElementById(id).style.display=on?'':'none';};
+  show('sh-target-box',progress);show('sh-cur-box',progress);
+  show('sh-add-row',progress);show('sh-confirm',progress);show('sh-reset',progress);
+}
+function openSheetCommon(){
   document.getElementById('overlay').classList.add('open');
   document.getElementById('sheet').classList.add('open');
-  setTimeout(()=>document.getElementById('sh-input').focus(),300);
+}
+// Meta da semana
+function openSheet(g){
+  setSheetMode(true);
+  const cur=gval(goalData(),g.id);
+  const nm=document.getElementById('sh-name');nm.value=g.name;
+  nm.oninput=()=>{const a=getWeeklyCfg();const w=a.find(x=>x.id===g.id);if(w){w.name=nm.value;saveWeeklyCfg(a);}};
+  const tg=document.getElementById('sh-target');tg.value=g.target;
+  tg.onchange=()=>{const a=getWeeklyCfg();const w=a.find(x=>x.id===g.id);if(w){w.target=parseFloat(tg.value)||0;saveWeeklyCfg(a);}};
+  const un=document.getElementById('sh-unit');un.textContent='x / semana';un.style.opacity='.5';un.onclick=null;
+  document.getElementById('sh-cur').textContent=g.fn(cur);
+  document.getElementById('sh-input').value='';
+  document.getElementById('sh-reset').onclick=()=>{const d=goalData();if(!d.goals)d.goals={};d.goals[g.id]=0;saveWD(goalWeekMon,d);closeSheet();};
+  document.getElementById('sh-confirm').onclick=()=>{const raw=parseFloat(document.getElementById('sh-input').value);if(isNaN(raw)||raw===0){closeSheet();return;}const d=goalData();if(!d.goals)d.goals={};d.goals[g.id]=Math.max(0,(d.goals[g.id]||0)+raw);saveWD(goalWeekMon,d);closeSheet();};
+  document.getElementById('sh-del').onclick=()=>{if(confirm('Apagar esta meta?')){saveWeeklyCfg(getWeeklyCfg().filter(x=>x.id!==g.id));closeSheet();}};
+  openSheetCommon();
+}
+// Meta do projeto (pilar)
+function openProjectSheet(g){
+  setSheetMode(true);
+  const cur=pval(g.id);
+  const nm=document.getElementById('sh-name');nm.value=g.name;
+  nm.oninput=()=>{const c=getProjCfg();const p=c.pillars.find(x=>x.id===g.id);if(p){p.name=nm.value;saveProjCfg(c);}};
+  const tg=document.getElementById('sh-target');tg.value=g.target;
+  tg.onchange=()=>{const c=getProjCfg();const p=c.pillars.find(x=>x.id===g.id);if(p){p.target=parseFloat(tg.value)||0;saveProjCfg(c);}};
+  const un=document.getElementById('sh-unit');un.style.opacity='1';
+  const lbl=()=>{const p=getProjCfg().pillars.find(x=>x.id===g.id);un.textContent=(p&&p.unit==='h')?'horas':'quantidade';};
+  lbl();
+  un.onclick=()=>{const c=getProjCfg();const p=c.pillars.find(x=>x.id===g.id);if(p){p.unit=p.unit==='h'?'':'h';saveProjCfg(c);lbl();}};
+  document.getElementById('sh-cur').textContent=g.fn(cur);
+  document.getElementById('sh-input').value='';
+  document.getElementById('sh-reset').onclick=()=>{const d=getPD();d[g.id]=0;savePD(d);closeSheet();};
+  document.getElementById('sh-confirm').onclick=()=>{const raw=parseFloat(document.getElementById('sh-input').value);if(isNaN(raw)||raw===0){closeSheet();return;}const d=getPD();d[g.id]=Math.max(0,(d[g.id]||0)+raw);savePD(d);closeSheet();};
+  document.getElementById('sh-del').onclick=()=>{if(confirm('Apagar esta meta?')){const c=getProjCfg();c.pillars=c.pillars.filter(x=>x.id!==g.id);saveProjCfg(c);closeSheet();}};
+  openSheetCommon();
+}
+// Meta do mês (só nome + apagar)
+function openMonthlySheet(id){
+  setSheetMode(false);
+  const m=getMonthlyCfg().find(x=>x.id===id);if(!m)return;
+  const nm=document.getElementById('sh-name');nm.value=m.name;
+  nm.oninput=()=>{const a=getMonthlyCfg();const it=a.find(x=>x.id===id);if(it){it.name=nm.value;saveMonthlyCfg(a);}};
+  document.getElementById('sh-del').onclick=()=>{if(confirm('Apagar esta meta?')){saveMonthlyCfg(getMonthlyCfg().filter(x=>x.id!==id));closeSheet();}};
+  openSheetCommon();
 }
 function closeSheet(){
   document.getElementById('overlay').classList.remove('open');
   document.getElementById('sheet').classList.remove('open');
-  sheetGoal=null;
+  document.getElementById('sh-name').blur();
+  render();
 }
 function shAdj(dir){
-  const g=sheetGoal;if(!g)return;
   const inp=document.getElementById('sh-input');
-  inp.value=(parseFloat(inp.value)||0)+dir*g.step;
-}
-
-// Sheet específico para os pilares do projeto
-function openProjectSheet(g){
-  sheetGoal=g;
-  const cur=pval(g.id);
-  document.getElementById('sh-title').textContent=g.name;
-  document.getElementById('sh-sub').textContent=`Meta do projeto: ${projTargetLabel[g.id]}`;
-  document.getElementById('sh-cur').textContent=g.fn(cur);
-  document.getElementById('sh-input').value='';
-  document.getElementById('sh-reset').onclick=()=>{
-    const d=getPD();d[g.id]=0;savePD(d);
-    document.getElementById('sh-cur').textContent=g.fn(0);
-    closeSheet();render();
-  };
-  document.getElementById('sh-confirm').onclick=()=>{
-    const raw=parseFloat(document.getElementById('sh-input').value);
-    if(isNaN(raw)||raw===0){closeSheet();return;}
-    const d=getPD();d[g.id]=Math.max(0,(d[g.id]||0)+raw);
-    savePD(d);closeSheet();render();
-  };
-  document.getElementById('overlay').classList.add('open');
-  document.getElementById('sheet').classList.add('open');
-  setTimeout(()=>document.getElementById('sh-input').focus(),300);
+  inp.value=(parseFloat(inp.value)||0)+dir;
 }
 
 // ── RENDER ─────────────────────────────────────────
@@ -724,16 +747,17 @@ function render(){
 function renderWeekly(){
   const wl=document.getElementById('weekly-list');wl.innerHTML='';
   const data=goalData();
-  WEEKLY.forEach(g=>{
+  getWeeklyCfg().forEach(w=>{
+    const g=weeklyObj(w);
     const val=gval(data,g.id);
-    const p=Math.min(val/g.target,1);
+    const p=g.target?Math.min(val/g.target,1):0;
     const pct=Math.round(p*100);
     const full=pct>=100;
     const row=document.createElement('div');row.className='grow';
     row.innerHTML=`
       <div class="ginfo">
-        <div class="gname">${g.name}</div>
-        <div class="gcount${full?' full':''}">${g.fn(val)} / ${targetLabel[g.id]}</div>
+        <div class="gname">${escapeHtml(g.name)}</div>
+        <div class="gcount${full?' full':''}">${g.fn(val)} / ${g.target}x</div>
       </div>
       <div class="gbar-w"><div class="gbar" style="width:${pct}%;background:${goalBarColor(full)}"></div></div>
       <span class="gpct" style="color:${goalPctColor(full)}">${pct}%</span>
@@ -746,12 +770,17 @@ function renderWeekly(){
 function renderMonthly(){
   const ml=document.getElementById('monthly-list');ml.innerHTML='';
   const data=getMD(curYear,curMonth);
-  const items=getMonthlyItems(curMonth);
+  const items=getMonthlyCfg();
   items.forEach(h=>{
     const dn=data[h.id]||false;
     const row=document.createElement('div');row.className='hrow';
-    row.innerHTML=`<div class="circle${dn?' done':''}"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4 7.5L11 1" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="hname${dn?' done':''}">${h.name}</span>`;
+    row.innerHTML=`<div class="circle${dn?' done':''}"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4 7.5L11 1" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="hname${dn?' done':''}">${escapeHtml(h.name)}</span>`;
+    let mHold=null,mEdit=false;
+    row.addEventListener('touchstart',()=>{mEdit=false;mHold=setTimeout(()=>{mEdit=true;if(navigator.vibrate)navigator.vibrate(15);openMonthlySheet(h.id);},450);},{passive:true});
+    row.addEventListener('touchmove',()=>clearTimeout(mHold));
+    row.addEventListener('touchend',()=>clearTimeout(mHold));
     row.addEventListener('click',()=>{
+      if(mEdit){mEdit=false;return;}        // segurou p/ editar → não marca
       const d=getMD(curYear,curMonth);
       d[h.id]=!dn;saveMD(curYear,curMonth,d);
       if(navigator.vibrate)navigator.vibrate(!dn?[8]:[4,30,4]);
@@ -763,29 +792,31 @@ function renderMonthly(){
 }
 
 function renderProject(){
-  // Cabeçalho
-  document.getElementById('proj-name').textContent=PROJECT.name;
+  const cfg=getProjCfg();
+  // Cabeçalho (toca p/ editar nome e datas)
+  const nameEl=document.getElementById('proj-name');
+  nameEl.textContent=cfg.name;nameEl.style.cursor='pointer';nameEl.onclick=editProjectHeader;
   const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
-  document.getElementById('proj-dates').textContent=`${fmt(PROJECT.start)} → ${fmt(PROJECT.end)}`;
+  document.getElementById('proj-dates').textContent=`${fmt(cfg.start)} → ${fmt(cfg.end)}`;
 
   const dd=projDays();
   document.getElementById('proj-days-num').textContent=dd.ended?'0':dd.left;
-  // Barra de tempo decorrido
   const timePct=Math.round(dd.elapsed/dd.total*100);
   document.getElementById('proj-timebar').style.width=Math.min(timePct,100)+'%';
   if(!dd.started){
-    document.getElementById('proj-time-lbl').textContent=`Começa em ${fmt(PROJECT.start)}`;
+    document.getElementById('proj-time-lbl').textContent=`Começa em ${fmt(cfg.start)}`;
   }else if(dd.ended){
-    document.getElementById('proj-time-lbl').textContent=`Sprint encerrado`;
+    document.getElementById('proj-time-lbl').textContent=`Encerrado`;
   }else{
     document.getElementById('proj-time-lbl').textContent=`Dia ${dd.elapsed} de ${dd.total} · ${timePct}% do tempo`;
   }
 
-  // Pilares
+  // Pilares (metas do projeto)
   const pc=document.getElementById('project-pillars');pc.innerHTML='';
-  PROJECT.pillars.forEach(g=>{
+  cfg.pillars.forEach(p0=>{
+    const g=pillarObj(p0);
     const val=pval(g.id);
-    const p=Math.min(val/g.target,1);
+    const p=g.target?Math.min(val/g.target,1):0;
     const pct=Math.round(p*100);
     const full=pct>=100;
     const pctCol=full?'var(--green)':'var(--text)';
@@ -793,8 +824,8 @@ function renderProject(){
     const row=document.createElement('div');row.className='ppill';
     row.innerHTML=`
       <div class="ppill-info">
-        <div class="ppill-name">${g.name}</div>
-        <div class="ppill-sub${full?' full':''}">${g.fn(val)} / ${projTargetLabel[g.id]}</div>
+        <div class="ppill-name">${escapeHtml(g.name)}</div>
+        <div class="ppill-sub${full?' full':''}">${g.fn(val)} / ${pillarLabel(p0)}</div>
       </div>
       <div class="ppill-bar-w"><div class="ppill-bar" style="width:${pct}%;background:${barCol}"></div></div>
       <span class="ppill-pct" style="color:${pctCol}">${pct}%</span>
@@ -802,25 +833,16 @@ function renderProject(){
     row.addEventListener('click',()=>openProjectSheet(g));
     pc.appendChild(row);
   });
+}
 
-  // Ritmo necessário (só enquanto rola o sprint)
-  const paceEl=document.getElementById('proj-pace');
-  if(paceEl)paceEl.remove();
-  if(dd.started&&!dd.ended){
-    const pace=document.createElement('div');pace.className='proj-pace';pace.id='proj-pace';
-    const daysLeft=Math.max(dd.left,1);
-    const parts=PROJECT.pillars.map(g=>{
-      const restante=Math.max(g.target-pval(g.id),0);
-      if(restante<=0)return `${g.name}: ✓ concluído`;
-      if(g.unit==='h'){
-        const perDay=(restante/daysLeft).toFixed(1);
-        return `${g.name}: faltam ${restante}h · ~${perDay}h/dia`;
-      }
-      return `${g.name}: faltam ${restante}`;
-    });
-    pace.innerHTML=parts.join('<br>');
-    document.getElementById('project-card').appendChild(pace);
-  }
+// ── Editar metas (salvam só no dispositivo) ──
+function editProjectHeader(){
+  const c=getProjCfg();
+  const name=prompt('Nome do projeto:',c.name);if(name===null)return;
+  const start=prompt('Início (AAAA-MM-DD):',c.start);if(start===null)return;
+  const end=prompt('Fim (AAAA-MM-DD):',c.end);if(end===null)return;
+  c.name=name.trim()||c.name;c.start=start.trim()||c.start;c.end=end.trim()||c.end;
+  saveProjCfg(c);render();
 }
 
 function changeMonth(dir){
@@ -852,13 +874,14 @@ function scheduleNotif(){
   const tid=setTimeout(()=>{
     const dd=projDays();
     if(dd.started&&!dd.ended){
-      const dl=Math.max(dd.left,1);
-      const faltas=PROJECT.pillars.map(g=>{
+      const cfg=getProjCfg();
+      const faltas=cfg.pillars.map(p0=>{
+        const g=pillarObj(p0);
         const r=Math.max(g.target-pval(g.id),0);
         if(r<=0)return null;
-        return g.unit==='h'?`${g.name} ~${(r/dl).toFixed(1)}h/dia`:`${g.name} faltam ${r}`;
+        return g.unit==='h'?`${g.name} faltam ${r}h`:`${g.name} faltam ${r}`;
       }).filter(Boolean);
-      if(faltas.length)new Notification(`Treino 2027 — ${dd.left} dias restantes`,{body:faltas.join(' · '),tag:'tasks-proj',renotify:true});
+      if(faltas.length)new Notification(`${cfg.name} — ${dd.left} dias restantes`,{body:faltas.join(' · '),tag:'tasks-proj',renotify:true});
     }
     scheduleNotif();
   },target-now);
@@ -878,7 +901,7 @@ document.getElementById('mf').href=URL.createObjectURL(new Blob([JSON.stringify(
 document.getElementById("ati").href="data:image/png;base64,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";
 if('serviceWorker' in navigator){
   // network-first: sempre pega a versão nova quando online; cache só p/ offline
-  const sw=`const C='tasks-v20';
+  const sw=`const C='tasks-v22';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const ks=await caches.keys();
